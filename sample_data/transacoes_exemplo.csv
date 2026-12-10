@@ -1,0 +1,54 @@
+﻿id;data;descricao;tipo;categoria;valor;metodo_pagamento
+TRX-001;2026-07-05;Bolsa Estágio Dados & BI;Receita;Salário / Estágio;2400,00;Transferência
+TRX-002;2026-07-06;Aluguel + Condomínio;Despesa;Moradia;1050,00;Pix
+TRX-003;2026-07-10;Supermercado Assaí;Despesa;Alimentação;435,50;Cartão de Débito
+TRX-004;2026-07-12;Recarga Bilhete Único;Despesa;Transporte;190,00;Pix
+TRX-005;2026-07-15;Freelance Dashboard Power BI;Receita;Freelance;950,00;Pix
+TRX-006;2026-07-18;Curso SQL & Modelagem Dimensional;Despesa;Estudos;149,90;Cartão de Crédito
+TRX-007;2026-07-19;Cinema + Pipoca Shopping;Despesa;Lazer;85,00;Cartão de Crédito
+TRX-008;2026-07-24;Spotify + Cloud + Streaming;Despesa;Assinaturas;74,90;Cartão de Crédito
+TRX-009;2026-07-28;Rendimentos CDB Liquidez Diária;Receita;Rendimentos;92,40;Transferência
+TRX-010;2026-08-05;Bolsa Estágio Dados & BI;Receita;Salário / Estágio;2400,00;Transferência
+TRX-011;2026-08-06;Aluguel + Condomínio;Despesa;Moradia;1050,00;Pix
+TRX-012;2026-08-09;Energia Elétrica + Fibra Ótica;Despesa;Moradia;188,40;Boleto
+TRX-013;2026-08-12;Supermercado Atacadão;Despesa;Alimentação;462,80;Cartão de Débito
+TRX-014;2026-08-14;Bilhete Único + Corridas App;Despesa;Transporte;215,00;Cartão de Crédito
+TRX-015;2026-08-18;Freelance Automação Planilha Python;Receita;Freelance;1150,00;Pix
+TRX-016;2026-08-22;Show Sesc + Jantar;Despesa;Lazer;110,00;Pix
+TRX-017;2026-08-24;Spotify + Cloud + Academia;Despesa;Assinaturas;149,90;Cartão de Crédito
+TRX-018;2026-08-29;Rendimentos Tesouro Selic;Receita;Rendimentos;104,20;Transferência
+TRX-019;2026-09-05;Bolsa Estágio Dados & BI;Receita;Salário / Estágio;2400,00;Transferência
+TRX-020;2026-09-06;Aluguel + Condomínio;Despesa;Moradia;1050,00;Pix
+TRX-021;2026-09-10;Supermercado + Hortifrúti;Despesa;Alimentação;448,20;Cartão de Débito
+TRX-022;2026-09-12;Parque + Cafeteria Especial;Despesa;Lazer;95,00;Pix
+TRX-023;2026-09-15;Transporte Mensal Metrô;Despesa;Transporte;185,00;Pix
+TRX-024;2026-09-19;Livros Engenharia de Dados;Despesa;Estudos;168,00;Cartão de Crédito
+TRX-025;2026-09-21;Consultoria Relatório Excel;Receita;Freelance;780,00;Pix
+TRX-026;2026-09-24;Spotify + Cloud + Academia;Despesa;Assinaturas;149,90;Cartão de Crédito
+TRX-027;2026-09-29;Rendimentos CDB Liquidez Diária;Receita;Rendimentos;112,80;Transferência
+TRX-028;2026-10-05;Bolsa Estágio Dados & BI;Receita;Salário / Estágio;2550,00;Transferência
+TRX-029;2026-10-06;Aluguel + Condomínio;Despesa;Moradia;1050,00;Pix
+TRX-030;2026-10-08;Energia + Internet Residencial;Despesa;Moradia;194,50;Boleto
+TRX-031;2026-10-11;Supermercado + Açougue;Despesa;Alimentação;489,90;Cartão de Débito
+TRX-032;2026-10-14;Bilhete Único + Uber Chuva;Despesa;Transporte;230,00;Cartão de Crédito
+TRX-033;2026-10-18;Hamburgueria + Jogos com Amigos;Despesa;Lazer;120,00;Pix
+TRX-034;2026-10-20;Farmácia & Consulta Preventiva;Despesa;Saúde;165,00;Cartão de Crédito
+TRX-035;2026-10-24;Spotify + Cloud + Academia;Despesa;Assinaturas;149,90;Cartão de Crédito
+TRX-036;2026-10-28;Rendimentos Tesouro Selic;Receita;Rendimentos;121,50;Transferência
+TRX-037;2026-11-05;Bolsa Estágio Dados & BI;Receita;Salário / Estágio;2550,00;Transferência
+TRX-038;2026-11-06;Aluguel + Condomínio;Despesa;Moradia;1050,00;Pix
+TRX-039;2026-11-10;Supermercado Mensal;Despesa;Alimentação;455,00;Cartão de Débito
+TRX-040;2026-11-13;Freelance Painel KPI Comercial;Receita;Freelance;1350,00;Pix
+TRX-041;2026-11-15;Viagem Feriado Litoral (Outlier);Despesa;Lazer;690,00;Cartão de Crédito
+TRX-042;2026-11-18;Recarga Transporte Público;Despesa;Transporte;195,00;Pix
+TRX-043;2026-11-24;Spotify + Cloud + Academia;Despesa;Assinaturas;149,90;Cartão de Crédito
+TRX-044;2026-11-29;Rendimentos CDB Liquidez Diária;Receita;Rendimentos;131,00;Transferência
+TRX-045;2026-12-04;Bolsa Estágio Dados & BI;Receita;Salário / Estágio;2550,00;Transferência
+TRX-046;2026-12-05;Aluguel + Condomínio;Despesa;Moradia;1050,00;Pix
+TRX-047;2026-12-08;Energia + Internet Residencial;Despesa;Moradia;196,00;Boleto
+TRX-048;2026-12-09;Supermercado + Ceia;Despesa;Alimentação;510,40;Cartão de Crédito
+TRX-049;2026-12-10;Freelance Landing Page & Analytics;Receita;Freelance;1100,00;Pix
+TRX-050;2026-12-10;Certificação Power BI & Dados;Despesa;Estudos;245,00;Cartão de Crédito
+TRX-051;2026-12-10;Bilhete Único Dezembro;Despesa;Transporte;190,00;Pix
+TRX-052;2026-12-10;Amigo Secreto & Confraternização;Despesa;Lazer;130,00;Pix
+TRX-053;2026-12-10;Spotify + Cloud + Academia;Despesa;Assinaturas;149,90;Cartão de Crédito
