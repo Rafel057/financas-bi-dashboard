@@ -7,7 +7,7 @@
 
 const STORAGE_KEYS = {
   transactions: 'financas_bi_transactions_v2',
-  theme: 'financas_bi_theme_v3',
+  theme: 'financas_bi_theme_v4',
   geminiKey: 'financas_bi_gemini_key_session',
 };
 
@@ -262,7 +262,7 @@ function parseFlexibleDate(raw) {
 }
 
 function getCategoryColor(cat) {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
   const palette = isDark ? CATEGORY_COLORS_DARK : CATEGORY_COLORS_LIGHT;
   return palette[cat] || (isDark ? '#9CA3AF' : '#6B7280');
 }
@@ -324,7 +324,7 @@ function saveTransactions(list) {
 }
 
 function applyTheme(theme) {
-  const valid = theme === 'dark' ? 'dark' : 'light';
+  const valid = theme === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', valid);
   try {
     localStorage.setItem(STORAGE_KEYS.theme, valid);
@@ -348,8 +348,13 @@ function applyTheme(theme) {
 }
 
 function initTheme() {
-  const saved = localStorage.getItem(STORAGE_KEYS.theme);
-  applyTheme(saved || 'light');
+  let saved = null;
+  try {
+    saved = localStorage.getItem(STORAGE_KEYS.theme);
+  } catch {
+    // Ignore storage access errors
+  }
+  applyTheme(saved === 'light' ? 'light' : 'dark');
 }
 
 /* ==========================================================================
@@ -629,12 +634,13 @@ function renderKPIs(analytics) {
    Rendering: Chart.js Visuals
    ========================================================================== */
 function getThemeChartPalette() {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
   return {
     text: isDark ? '#D1D5DB' : '#374151',
     muted: isDark ? '#9CA3AF' : '#6B7280',
     grid: isDark ? '#2B3036' : '#E5E7EB',
     tooltipBg: isDark ? '#111315' : '#111827',
+    tooltipBorder: isDark ? '#3A414A' : '#374151',
     sliceBorder: isDark ? '#1A1D21' : '#FFFFFF',
     income: isDark ? '#34B37E' : '#047857',
     incomeFill: isDark ? 'rgba(52, 179, 126, 0.14)' : 'rgba(4, 120, 87, 0.09)',
@@ -712,6 +718,8 @@ function renderCategoryChart(analytics, palette) {
         },
         tooltip: {
           backgroundColor: palette.tooltipBg,
+          borderColor: palette.tooltipBorder,
+          borderWidth: 1,
           titleColor: '#F9FAFB',
           bodyColor: '#E5E7EB',
           padding: 10,
@@ -729,6 +737,7 @@ function renderCategoryChart(analytics, palette) {
         ? {}
         : {
             x: {
+              border: { color: palette.grid },
               grid: { color: palette.grid },
               ticks: {
                 color: palette.muted,
@@ -737,6 +746,7 @@ function renderCategoryChart(analytics, palette) {
               },
             },
             y: {
+              border: { color: palette.grid },
               grid: { display: false },
               ticks: {
                 color: palette.text,
@@ -833,6 +843,8 @@ function renderEvolutionChart(analytics, palette) {
         },
         tooltip: {
           backgroundColor: palette.tooltipBg,
+          borderColor: palette.tooltipBorder,
+          borderWidth: 1,
           titleColor: '#F9FAFB',
           bodyColor: '#E5E7EB',
           padding: 10,
@@ -844,6 +856,7 @@ function renderEvolutionChart(analytics, palette) {
       },
       scales: {
         x: {
+          border: { color: palette.grid },
           grid: { display: false },
           ticks: {
             color: palette.text,
@@ -851,6 +864,7 @@ function renderEvolutionChart(analytics, palette) {
           },
         },
         y: {
+          border: { color: palette.grid },
           grid: { color: palette.grid },
           ticks: {
             color: palette.muted,

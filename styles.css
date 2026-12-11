@@ -1,6 +1,6 @@
 /* ==========================================================================
    Finanças BI — Clean Corporate BI Workspace Stylesheet
-   Default: Light Neutral BI Theme | Supports [data-theme="dark"] (Matte Dark)
+   Default: Clean Matte Dark Theme | Supports [data-theme="light"]
    ========================================================================== */
 
 :root {
@@ -14,9 +14,54 @@
   --transition-fast: 140ms ease;
 }
 
-/* Light-First Corporate BI Workspace (Default) */
+/* Clean Matte Dark Mode (Default — Zero Neon Glows) */
 :root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #111315;
+  --bg-surface: #1A1D21;
+  --bg-surface-subtle: #15181C;
+  --bg-surface-hover: #22262C;
+  --bg-input: #14171A;
+
+  --border-subtle: #2B3036;
+  --border-strong: #3A414A;
+
+  --text-primary: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --text-muted: #8B949E;
+
+  --accent-primary: #3B82F6;
+  --accent-primary-hover: #2563EB;
+  --accent-primary-soft: rgba(59, 130, 246, 0.12);
+  --accent-primary-border: rgba(59, 130, 246, 0.28);
+
+  --color-income: #34B37E;
+  --color-income-soft: rgba(52, 179, 126, 0.12);
+  --color-income-border: rgba(52, 179, 126, 0.28);
+
+  --color-expense: #DC5A5A;
+  --color-expense-soft: rgba(220, 90, 90, 0.12);
+  --color-expense-border: rgba(220, 90, 90, 0.28);
+
+  --color-warning: #D4943A;
+  --color-warning-soft: rgba(212, 148, 58, 0.12);
+  --color-warning-border: rgba(212, 148, 58, 0.28);
+
+  --color-info: #4B83F2;
+  --color-info-soft: rgba(75, 131, 242, 0.12);
+  --color-info-border: rgba(75, 131, 242, 0.28);
+
+  --backdrop-modal: rgba(0, 0, 0, 0.65);
+  --shadow-modal: 0 16px 36px rgba(0, 0, 0, 0.45);
+  --shadow-toast: 0 6px 18px rgba(0, 0, 0, 0.38);
+}
+
+/* Light Neutral Corporate BI Workspace */
 [data-theme="light"] {
+  color-scheme: light;
+
   --bg-canvas: #F3F4F6;
   --bg-surface: #FFFFFF;
   --bg-surface-subtle: #F9FAFB;
@@ -54,47 +99,6 @@
   --backdrop-modal: rgba(17, 24, 39, 0.45);
   --shadow-modal: 0 12px 32px rgba(17, 24, 39, 0.14);
   --shadow-toast: 0 4px 14px rgba(17, 24, 39, 0.10);
-}
-
-/* Clean Matte Dark Mode (Zero Neon Glows) */
-[data-theme="dark"] {
-  --bg-canvas: #111315;
-  --bg-surface: #1A1D21;
-  --bg-surface-subtle: #15181C;
-  --bg-surface-hover: #22262C;
-  --bg-input: #14171A;
-
-  --border-subtle: #2B3036;
-  --border-strong: #3A414A;
-
-  --text-primary: #F3F4F6;
-  --text-secondary: #9CA3AF;
-  --text-muted: #7B8390;
-
-  --accent-primary: #3B82F6;
-  --accent-primary-hover: #2563EB;
-  --accent-primary-soft: rgba(59, 130, 246, 0.12);
-  --accent-primary-border: rgba(59, 130, 246, 0.28);
-
-  --color-income: #34B37E;
-  --color-income-soft: rgba(52, 179, 126, 0.12);
-  --color-income-border: rgba(52, 179, 126, 0.28);
-
-  --color-expense: #DC5A5A;
-  --color-expense-soft: rgba(220, 90, 90, 0.12);
-  --color-expense-border: rgba(220, 90, 90, 0.28);
-
-  --color-warning: #D4943A;
-  --color-warning-soft: rgba(212, 148, 58, 0.12);
-  --color-warning-border: rgba(212, 148, 58, 0.28);
-
-  --color-info: #4B83F2;
-  --color-info-soft: rgba(75, 131, 242, 0.12);
-  --color-info-border: rgba(75, 131, 242, 0.28);
-
-  --backdrop-modal: rgba(0, 0, 0, 0.65);
-  --shadow-modal: 0 16px 36px rgba(0, 0, 0, 0.45);
-  --shadow-toast: 0 6px 18px rgba(0, 0, 0, 0.38);
 }
 
 /* Reset & Base */
