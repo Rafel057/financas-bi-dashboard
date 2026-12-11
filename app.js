@@ -7,7 +7,7 @@
 
 const STORAGE_KEYS = {
   transactions: 'financas_bi_transactions_v2',
-  theme: 'financas_bi_theme_v2',
+  theme: 'financas_bi_theme_v3',
   geminiKey: 'financas_bi_gemini_key_session',
 };
 
@@ -25,18 +25,32 @@ const CATEGORIES = {
   ],
 };
 
-const CATEGORY_COLORS = {
-  Moradia: '#38bdf8',
-  Alimentação: '#fb7185',
-  Transporte: '#fbbf24',
-  Estudos: '#a78bfa',
-  Lazer: '#f472b6',
-  Assinaturas: '#2dd4bf',
-  Saúde: '#fb923c',
-  'Salário / Estágio': '#10b981',
-  Freelance: '#34d399',
-  Rendimentos: '#22d3ee',
-  Outros: '#94a3b8',
+const CATEGORY_COLORS_LIGHT = {
+  Moradia: '#1D4ED8',
+  Alimentação: '#0F766E',
+  Transporte: '#B45309',
+  Estudos: '#4338CA',
+  Lazer: '#9D174D',
+  Assinaturas: '#0369A1',
+  Saúde: '#047857',
+  'Salário / Estágio': '#047857',
+  Freelance: '#1D4ED8',
+  Rendimentos: '#0F766E',
+  Outros: '#6B7280',
+};
+
+const CATEGORY_COLORS_DARK = {
+  Moradia: '#4B83F2',
+  Alimentação: '#2FA69B',
+  Transporte: '#D4943A',
+  Estudos: '#7C7AE6',
+  Lazer: '#C96389',
+  Assinaturas: '#4A9FD4',
+  Saúde: '#34B37E',
+  'Salário / Estágio': '#34B37E',
+  Freelance: '#4B83F2',
+  Rendimentos: '#2FA69B',
+  Outros: '#9CA3AF',
 };
 
 const ESSENTIAL_CATEGORIES = new Set([
@@ -248,7 +262,9 @@ function parseFlexibleDate(raw) {
 }
 
 function getCategoryColor(cat) {
-  return CATEGORY_COLORS[cat] || '#64748b';
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const palette = isDark ? CATEGORY_COLORS_DARK : CATEGORY_COLORS_LIGHT;
+  return palette[cat] || (isDark ? '#9CA3AF' : '#6B7280');
 }
 
 /* ==========================================================================
@@ -308,7 +324,7 @@ function saveTransactions(list) {
 }
 
 function applyTheme(theme) {
-  const valid = theme === 'light' ? 'light' : 'dark';
+  const valid = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', valid);
   try {
     localStorage.setItem(STORAGE_KEYS.theme, valid);
@@ -323,15 +339,17 @@ function applyTheme(theme) {
     moon.classList.toggle('hidden', valid === 'dark');
   }
 
-  // Re-render charts so grid/tick colors match the active theme
+  // Re-render charts and table dots so colors match the active theme
   if (state.transactions.length > 0 || state.charts.category || state.charts.evolution) {
-    renderCharts(getFilteredTransactions());
+    const filtered = getFilteredTransactions();
+    renderCharts(filtered);
+    renderTable(filtered);
   }
 }
 
 function initTheme() {
   const saved = localStorage.getItem(STORAGE_KEYS.theme);
-  applyTheme(saved || 'dark');
+  applyTheme(saved || 'light');
 }
 
 /* ==========================================================================
@@ -611,17 +629,18 @@ function renderKPIs(analytics) {
    Rendering: Chart.js Visuals
    ========================================================================== */
 function getThemeChartPalette() {
-  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   return {
-    text: isLight ? '#334155' : '#cbd5e1',
-    muted: isLight ? '#64748b' : '#94a3b8',
-    grid: isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(148, 163, 184, 0.12)',
-    tooltipBg: isLight ? '#0f172a' : '#1e293b',
-    income: isLight ? '#059669' : '#34d399',
-    incomeFill: isLight ? 'rgba(5, 150, 105, 0.14)' : 'rgba(52, 211, 153, 0.16)',
-    expense: isLight ? '#e11d48' : '#fb7185',
-    expenseFill: isLight ? 'rgba(225, 29, 72, 0.12)' : 'rgba(251, 113, 133, 0.16)',
-    balance: isLight ? '#0284c7' : '#38bdf8',
+    text: isDark ? '#D1D5DB' : '#374151',
+    muted: isDark ? '#9CA3AF' : '#6B7280',
+    grid: isDark ? '#2B3036' : '#E5E7EB',
+    tooltipBg: isDark ? '#111315' : '#111827',
+    sliceBorder: isDark ? '#1A1D21' : '#FFFFFF',
+    income: isDark ? '#34B37E' : '#047857',
+    incomeFill: isDark ? 'rgba(52, 179, 126, 0.14)' : 'rgba(4, 120, 87, 0.09)',
+    expense: isDark ? '#DC5A5A' : '#B91C1C',
+    expenseFill: isDark ? 'rgba(220, 90, 90, 0.14)' : 'rgba(185, 28, 28, 0.08)',
+    balance: isDark ? '#4B83F2' : '#1D4ED8',
   };
 }
 
@@ -667,10 +686,10 @@ function renderCategoryChart(analytics, palette) {
           label: 'Despesas (R$)',
           data: values,
           backgroundColor: colors,
-          borderColor: isDoughnut ? 'transparent' : colors,
-          borderWidth: isDoughnut ? 0 : 1,
-          borderRadius: isDoughnut ? 4 : 8,
-          hoverOffset: isDoughnut ? 8 : 0,
+          borderColor: isDoughnut ? palette.sliceBorder : colors,
+          borderWidth: isDoughnut ? 2 : 0,
+          borderRadius: isDoughnut ? 0 : 4,
+          hoverOffset: isDoughnut ? 4 : 0,
         },
       ],
     },
@@ -678,24 +697,25 @@ function renderCategoryChart(analytics, palette) {
       responsive: true,
       maintainAspectRatio: false,
       indexAxis: isDoughnut ? 'x' : 'y',
-      cutout: isDoughnut ? '64%' : undefined,
+      cutout: isDoughnut ? '62%' : undefined,
       plugins: {
         legend: {
           display: isDoughnut,
           position: 'right',
           labels: {
             color: palette.text,
-            boxWidth: 11,
+            boxWidth: 10,
+            boxHeight: 10,
             padding: 12,
             font: { family: "'Inter', sans-serif", size: 12, weight: '500' },
           },
         },
         tooltip: {
           backgroundColor: palette.tooltipBg,
-          titleColor: '#f8fafc',
-          bodyColor: '#e2e8f0',
-          padding: 11,
-          cornerRadius: 8,
+          titleColor: '#F9FAFB',
+          bodyColor: '#E5E7EB',
+          padding: 10,
+          cornerRadius: 6,
           callbacks: {
             label: (ctx) => {
               const val = Number(ctx.raw) || 0;
@@ -712,7 +732,7 @@ function renderCategoryChart(analytics, palette) {
               grid: { color: palette.grid },
               ticks: {
                 color: palette.muted,
-                font: { family: "'JetBrains Mono', monospace", size: 11 },
+                font: { family: "'IBM Plex Mono', monospace", size: 11 },
                 callback: (v) => `R$ ${Number(v).toLocaleString('pt-BR')}`,
               },
             },
@@ -758,36 +778,36 @@ function renderEvolutionChart(analytics, palette) {
       data: incomeData,
       backgroundColor: isLine ? palette.incomeFill : palette.income,
       borderColor: palette.income,
-      borderWidth: isLine ? 2.5 : 0,
-      borderRadius: isLine ? 0 : 7,
-      tension: 0.32,
+      borderWidth: isLine ? 2 : 0,
+      borderRadius: isLine ? 0 : 3,
+      tension: 0.2,
       fill: isLine,
-      pointRadius: isLine ? 4 : 0,
-      pointHoverRadius: 6,
+      pointRadius: isLine ? 3.5 : 0,
+      pointHoverRadius: 5,
     },
     {
       label: 'Despesas',
       data: expenseData,
       backgroundColor: isLine ? palette.expenseFill : palette.expense,
       borderColor: palette.expense,
-      borderWidth: isLine ? 2.5 : 0,
-      borderRadius: isLine ? 0 : 7,
-      tension: 0.32,
+      borderWidth: isLine ? 2 : 0,
+      borderRadius: isLine ? 0 : 3,
+      tension: 0.2,
       fill: isLine,
-      pointRadius: isLine ? 4 : 0,
-      pointHoverRadius: 6,
+      pointRadius: isLine ? 3.5 : 0,
+      pointHoverRadius: 5,
     },
     {
       type: 'line',
-      label: 'Saldo Líquido',
+      label: 'Saldo líquido',
       data: balanceData,
       borderColor: palette.balance,
       backgroundColor: palette.balance,
-      borderWidth: 2.2,
+      borderWidth: 2,
       borderDash: [5, 4],
-      tension: 0.3,
-      pointRadius: 3.5,
-      pointHoverRadius: 6,
+      tension: 0.2,
+      pointRadius: 3,
+      pointHoverRadius: 5,
       fill: false,
     },
   ];
@@ -813,10 +833,10 @@ function renderEvolutionChart(analytics, palette) {
         },
         tooltip: {
           backgroundColor: palette.tooltipBg,
-          titleColor: '#f8fafc',
-          bodyColor: '#e2e8f0',
-          padding: 11,
-          cornerRadius: 8,
+          titleColor: '#F9FAFB',
+          bodyColor: '#E5E7EB',
+          padding: 10,
+          cornerRadius: 6,
           callbacks: {
             label: (ctx) => ` ${ctx.dataset.label}: ${formatBRL(Number(ctx.raw) || 0)}`,
           },
@@ -834,7 +854,7 @@ function renderEvolutionChart(analytics, palette) {
           grid: { color: palette.grid },
           ticks: {
             color: palette.muted,
-            font: { family: "'JetBrains Mono', monospace", size: 11 },
+            font: { family: "'IBM Plex Mono', monospace", size: 11 },
             callback: (v) => `R$ ${Number(v).toLocaleString('pt-BR')}`,
           },
         },
@@ -912,7 +932,7 @@ function renderInsights(analytics) {
       <div class="rule-bars">
         <div class="rule-row">
           <span>Essenciais (≤50%)</span>
-          <div class="rule-track"><div class="rule-fill" style="width:${Math.min(100, r.essentialsPct)}%; background: var(--accent-cyan);"></div></div>
+          <div class="rule-track"><div class="rule-fill" style="width:${Math.min(100, r.essentialsPct)}%; background: var(--accent-primary);"></div></div>
           <span class="mono text-right">${formatPct(r.essentialsPct)}</span>
         </div>
         <div class="rule-row">
@@ -1294,9 +1314,9 @@ async function runGeminiDiagnosis() {
   ].join('\n');
 
   runBtn.disabled = true;
-  runBtn.textContent = 'Analisando com Gemini...';
+  runBtn.textContent = 'Processando...';
   outputEl.classList.remove('hidden');
-  outputEl.textContent = 'Consultando modelo Gemini 2.5 Flash...';
+  outputEl.textContent = 'Consultando API Gemini (gemini-2.5-flash)...';
 
   try {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -1324,13 +1344,13 @@ async function runGeminiDiagnosis() {
     }
 
     outputEl.textContent = reply.trim();
-    showToast('Diagnóstico financeiro gerado com Gemini AI!');
+    showToast('Resumo analítico gerado via Gemini API.');
   } catch (err) {
-    outputEl.textContent = `Não foi possível gerar o diagnóstico: ${err.message}`;
+    outputEl.textContent = `Não foi possível gerar o resumo: ${err.message}`;
     showToast('Erro ao consultar a Gemini API. Verifique a chave informada.', 'error');
   } finally {
     runBtn.disabled = false;
-    runBtn.innerHTML = '<span>Gerar Diagnóstico IA</span>';
+    runBtn.innerHTML = '<span>Gerar resumo</span>';
   }
 }
 
@@ -1639,7 +1659,7 @@ function bindEvents() {
 
   toggleAiBtn.addEventListener('click', () => {
     const isHidden = aiPanel.classList.toggle('hidden');
-    toggleAiBtn.textContent = isHidden ? 'Configurar Gemini API' : 'Ocultar Gemini API';
+    toggleAiBtn.textContent = isHidden ? 'Configurar API' : 'Ocultar API';
   });
 
   document.getElementById('btn-run-gemini').addEventListener('click', runGeminiDiagnosis);
